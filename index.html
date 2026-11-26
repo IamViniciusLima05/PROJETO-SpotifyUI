@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sintonia | Player de música</title>
+  <meta name="description" content="Interface de player de música com biblioteca, playlists, fila, busca e músicas geradas ao vivo no navegador com Web Audio.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="layout">
+    <aside class="lateral">
+      <div class="bloco nav">
+        <h1 class="marca"><span class="logo" aria-hidden="true"><i></i><i></i><i></i></span>Sintonia</h1>
+        <button class="nav-item" data-ir="inicio" aria-current="page">🏠 Início</button>
+        <button class="nav-item" data-ir="buscar">🔍 Buscar</button>
+      </div>
+      <div class="bloco biblioteca">
+        <h2>Sua biblioteca</h2>
+        <ul id="playlists"></ul>
+      </div>
+    </aside>
+
+    <main class="principal" id="principal" tabindex="-1"></main>
+
+    <aside class="fila-painel" id="fila-painel" hidden aria-label="Fila">
+      <header><h2>Fila</h2><button class="icone" id="fechar-fila" aria-label="Fechar fila">✕</button></header>
+      <ol id="fila"></ol>
+    </aside>
+
+    <footer class="player" aria-label="Player">
+      <div class="tocando">
+        <canvas class="capa-mini" id="capa-mini" width="112" height="112" aria-hidden="true"></canvas>
+        <div class="tocando__info"><b id="p-titulo">Nada tocando</b><span id="p-artista">Escolha uma música</span></div>
+        <button class="icone curtir" id="p-curtir" aria-label="Curtir" aria-pressed="false">♡</button>
+      </div>
+      <div class="controles">
+        <div class="botoes">
+          <button class="icone" id="aleatorio" aria-label="Aleatório" aria-pressed="false">🔀</button>
+          <button class="icone" id="anterior" aria-label="Anterior">⏮</button>
+          <button class="play" id="play" aria-label="Tocar">▶</button>
+          <button class="icone" id="proxima" aria-label="Próxima">⏭</button>
+          <button class="icone" id="repetir" aria-label="Repetir" aria-pressed="false">🔁</button>
+        </div>
+        <div class="progresso"><span id="t-atual">0:00</span><input type="range" id="seek" min="0" max="100" value="0" step="0.1" aria-label="Posição da música"><span id="t-total">0:00</span></div>
+      </div>
+      <div class="extras">
+        <canvas id="viz" width="120" height="32" aria-hidden="true"></canvas>
+        <button class="icone" id="abrir-fila" aria-label="Fila">☰</button>
+        <button class="icone" id="mudo" aria-label="Sem som">🔊</button>
+        <input type="range" id="volume" min="0" max="1" step="0.01" value="0.7" aria-label="Volume">
+      </div>
+    </footer>
+  </div>
+  <div class="toast" id="toast" role="status" hidden></div>
+  <script src="js/musica.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
